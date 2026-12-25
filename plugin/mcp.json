@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "treedis": {
+      "type": "streamable-http",
+      "url": "https://treedis.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://treedis.com/admin/oauth/authorize",
+            "tokenUrl": "https://api-cw.treedis.com/v1/api/oauth2/token",
+            "client": { "mode": "cimd" },
+            "resource": "https://treedis.com/mcp",
+            "baseScopes": ["read:cw", "write:cw"]
+          }
+        }
+      }
+    }
+  }
+}
