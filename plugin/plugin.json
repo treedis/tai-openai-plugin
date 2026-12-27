@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "treedis-tai",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "TAI Vision by Treedis: diagnose a breakdown, report on a failed inspection, report on downtime and check the setup, from your Treedis Connected Workers assets, sensor readings, alerts, work orders, manuals and safety records.",
   "author": { "name": "Treedis", "url": "https://treedis.com" },
   "homepage": "https://treedis.com",
@@ -13,7 +13,7 @@
       "interface": {
         "displayName": "TAI Vision",
         "shortDescription": "Machine faults and downtime",
-        "longDescription": "TAI Vision connects to your Treedis Connected Workers Workspace. It is for technicians, reliability engineers, quality and safety owners, and plant managers.\n\nIt can diagnose a breakdown from sensor readings, alerts, machine events, repair history, manuals and safety records, and rank the likely causes with the evidence and a check for each. It can investigate a failed inspection and draft a corrective action (CAPA) report. It can write a short plant status and downtime report. It can also check which data your Workspace still needs.\n\nYou need a Treedis Connected Workers account. TAI Vision sees only what your account can see, and it saves a work request or a report only after you say yes. It does not control machines, and it does not hold a cost of downtime.",
+        "longDescription": "TAI Vision connects to your Treedis Connected Workers Workspace. It is for technicians, reliability engineers, quality and safety owners, and plant managers.\n\nIt can diagnose a breakdown from sensor readings, alerts, machine events, repair history, manuals and safety records, and rank the likely causes with the evidence and a check for each. It can investigate a failed inspection and draft a corrective action (CAPA) report. It can write a short plant status and downtime report. It can also check your setup and show which data is missing.\n\nYou need a Treedis Connected Workers account. TAI Vision sees only what your account can see, and it saves a work request or a report only after you say yes. It cannot control machines, and it does not calculate the cost of downtime.",
         "developerName": "Treedis",
         "category": "Productivity",
         "capabilities": ["Read assets, sensor readings, alerts, work orders, manuals and safety records", "Create work requests, work orders and CAPAs after a yes"],
@@ -59,10 +59,10 @@
               "expected_behavior": "Writes a short report: summary, table of machines, at most three top problems, maintenance load and missing data. It does not invent a cost of downtime."
             },
             {
-              "description": "Investigate a failed inspection",
-              "prompt": "Find the last failed inspection and draft a CAPA report. Do not save it.",
-              "tools_triggered": "safety_list, safety_get, knowledge_search",
-              "expected_behavior": "Drafts a report from the inspection records with likely root causes, corrective and preventive actions. Saves nothing. If no inspection failed, says so."
+              "description": "Create a work request after a yes",
+              "prompt": "Draft a work request: water on the floor next to the dishwasher in the Kitchen. Show it to me first. When I say yes, save it.",
+              "tools_triggered": "location_list, work_request_create",
+              "expected_behavior": "Shows the title, description and location, and saves nothing yet. After the user answers yes, creates one work request and gives its number."
             }
           ],
           "negative": [
